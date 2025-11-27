@@ -1,0 +1,35 @@
+# Redmine container
+
+[Unit]
+Description=The Redmine container
+After=local-fs.target network.target
+
+[Container]
+Image=docker.io/library/redmine:latest
+# redmine default port is 3000
+PublishPort=3000:3000
+
+# Network
+Network=c20-db.network
+Network=c20-proxy.network
+
+# Directory mount
+Volume=/home/opc/c20_data/redmine/files:/usr/src/redmine/files:z
+Volume=/home/opc/c20_data/redmine/plugins:/usr/src/redmine/plugins:z
+Volume=/home/opc/c20_data/redmine/themes:/usr/src/redmine/themes:z
+
+# DB setup
+Environment=REDMINE_DB_MYSQL=systemd-c20-mariadb
+Environment=REDMINE_DB_PORT=3306
+Environment=REDMINE_DB_PASSWORD=redelephantjogging
+Environment=REDMINE_PLUGINS_MIGRATE=true
+
+[Install]
+# Start by default on boot
+WantedBy=multi-user.target default.target
+
+[Service]
+# it should be always run
+Restart=always
+# Extend Timeout to allow time to pull the image
+TimeoutStartSec=900

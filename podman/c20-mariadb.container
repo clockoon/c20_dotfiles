@@ -1,0 +1,31 @@
+# mariadb container quadlet
+# Currently default conf will be used
+
+[Unit]
+Description=The Mariadb container containing all DB data
+After=local-fs.target network.target
+
+[Container]
+Image=docker.io/library/mariadb:latest
+
+# buried in internal network
+Network=c20-db.network
+
+# Port binding
+PublishPort=3306:3306
+
+# root password
+Environment=MARIADB_ROOT_PASSWORD=redelephantjogging
+
+# store data to local for backup
+Volume=/home/opc/c20_data/database:/var/lib/mysql:z
+
+[Install]
+# Start by default on boot
+WantedBy=multi-user.target default.target
+
+[Service]
+# it should be always run
+Restart=always
+# Extend Timeout to allow time to pull the image
+TimeoutStartSec=900

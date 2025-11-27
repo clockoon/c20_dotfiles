@@ -1,0 +1,10 @@
+[Unit]
+Description=Back network of C20.kr that exposes to external
+# This is systemd syntax to wait for the network to be online before starting this service:
+After=network-online.target
+
+[Network]
+NetworkName=c20-db
+ 
+[Install]
+WantedBy=default.target

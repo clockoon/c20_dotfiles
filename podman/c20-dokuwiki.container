@@ -1,0 +1,28 @@
+# DokuWiki container
+
+[Unit]
+Description=The dokuwiki container
+After=local-fs.target network.target
+
+[Container]
+Image=docker.io/dokuwiki/dokuwiki:latest
+PublishPort=8080:8080
+
+User=root
+Group=root
+Environment=PHP_TIMEZONE=Asia/Seoul
+
+# Volume
+Volume=/home/opc/c20_data/dokuwiki:/storage:z
+
+Network=c20-proxy.network
+
+[Install]
+# Start by default on boot
+WantedBy=multi-user.target default.target
+
+[Service]
+# it should be always run
+Restart=always
+# Extend Timeout to allow time to pull the image
+TimeoutStartSec=900

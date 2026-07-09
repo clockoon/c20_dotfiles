@@ -6,9 +6,6 @@ After=local-fs.target network.target
 
 [Container]
 Image=docker.io/library/redmine:latest
-# redmine default port is 3000
-PublishPort=3000:3000
-
 # Network
 Network=c20-db.network
 Network=c20-proxy.network
@@ -19,10 +16,9 @@ Volume=/home/opc/c20_data/redmine/plugins:/usr/src/redmine/plugins:z
 Volume=/home/opc/c20_data/redmine/themes:/usr/src/redmine/themes:z
 Volume=/home/opc/repos:/usr/repos:z
 
-# DB setup
 Environment=REDMINE_DB_MYSQL=systemd-c20-mariadb
 Environment=REDMINE_DB_PORT=3306
-Environment=REDMINE_DB_PASSWORD=redelephantjogging
+EnvironmentFile=/home/opc/c20_data/.env
 Environment=REDMINE_PLUGINS_MIGRATE=true
 
 [Install]

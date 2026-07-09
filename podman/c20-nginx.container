@@ -2,8 +2,8 @@
 
 [Unit]
 Description=The nginx container
-After=local-fs.target network.target 
-Requires=c20-dokuwiki.service
+After=local-fs.target network.target c20-dokuwiki.service c20-redmine.service
+Requires=c20-dokuwiki.service c20-redmine.service
 
 [Container]
 Image=docker.io/library/nginx:latest

@@ -6,7 +6,6 @@ After=local-fs.target network.target
 
 [Container]
 Image=docker.io/dokuwiki/dokuwiki:latest
-PublishPort=8080:8080
 
 User=root
 Group=root

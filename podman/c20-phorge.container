@@ -1,0 +1,31 @@
+# nginx container quadlet; gate of all of other services
+
+[Unit]
+Description=The Phorge container
+After=local-fs.target network.target 
+
+[Container]
+Image=docker.io/buddyspencer/phorge:latest
+
+# Port binding
+PublishPort=80:80
+PublishPort=8022:8022
+
+# DB binding
+Environment=MYSQL_HOST=localhost
+Environment=MYSQL_PORT=3306
+Environment=MYSQL_USER=root
+Environment=MYSQL_PASSWORD=redelephantjogging
+Environment=BASE_URI=phorge.c20.kr
+
+# data binding
+
+[Install]
+# Start by default on boot
+WantedBy=mult-iuser.target default.target
+
+[Service]
+# it should be always run
+Restart=always
+# Extend Timeout to allow time to pull the image
+TimeoutStartSec=900

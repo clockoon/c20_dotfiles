@@ -11,11 +11,8 @@ Image=docker.io/library/mariadb:latest
 # buried in internal network
 Network=c20-db.network
 
-# Port binding
-PublishPort=3306:3306
-
-# root password
-Environment=MARIADB_ROOT_PASSWORD=redelephantjogging
+# EnvironmentFile to load credentials
+EnvironmentFile=/home/opc/c20_data/.env
 
 # store data to local for backup
 Volume=/home/opc/c20_data/database:/var/lib/mysql:z

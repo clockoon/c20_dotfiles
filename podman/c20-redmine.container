@@ -17,6 +17,7 @@ Network=c20-proxy.network
 Volume=/home/opc/c20_data/redmine/files:/usr/src/redmine/files:z
 Volume=/home/opc/c20_data/redmine/plugins:/usr/src/redmine/plugins:z
 Volume=/home/opc/c20_data/redmine/themes:/usr/src/redmine/themes:z
+Volume=/home/opc/repos:/usr/repos:z
 
 # DB setup
 Environment=REDMINE_DB_MYSQL=systemd-c20-mariadb
